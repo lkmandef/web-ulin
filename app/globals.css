@@ -420,6 +420,12 @@
   }
 }
 
+@media (max-width: 767px) {
+  .nexto-process-node-row {
+    display: none;
+  }
+}
+
 /* Base UI Accordion height transition */
 .ulin-accordion-panel {
   overflow: hidden;

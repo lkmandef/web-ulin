@@ -9,10 +9,10 @@ export function Hero() {
   return (
     <section
       id="beranda"
-      className="relative scroll-mt-20 pt-8 pb-14 md:pt-12 md:pb-16"
+      className="relative scroll-mt-20 pt-5 pb-12 md:pt-12 md:pb-16"
     >
-      <div className="nexto-wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-12">
-        <div className="min-w-0">
+      <div className="nexto-wrap grid grid-cols-1 items-center gap-7 md:gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-12">
+        <div className="min-w-0 flex flex-col items-center text-center md:block md:text-left">
           <h1 className="max-w-[620px] text-[clamp(1.875rem,4.9vw,3.875rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#0f0f0f]">
             <span className="min-[360px]:block">
               {HERO_CONTENT.headlineStart}
@@ -33,11 +33,11 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[500px] text-[1rem] leading-[1.65] text-[#595959] text-pretty sm:text-[1.0625rem]">
+          <p className="mt-4 max-w-[500px] text-[1rem] leading-[1.65] text-[#595959] text-pretty sm:text-[1.0625rem] md:mt-6">
             {HERO_CONTENT.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:mt-8 md:justify-start md:gap-3.5">
             <a
               href={waHref}
               target="_blank"

@@ -60,9 +60,16 @@ export function Process() {
               </div>
 
               <div className="nexto-card nexto-process-card">
-                <span className="grid h-10 w-10 place-items-center rounded-[12px] border border-black/6 bg-[#f5f5f5]">
-                  <StepIcon name={step.iconName} />
-                </span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-[12px] border border-black/6 bg-[#f5f5f5]">
+                    <StepIcon name={step.iconName} />
+                  </span>
+                  <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-black/12 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.05)] md:hidden">
+                    <span className="text-[0.75rem] font-bold text-[#111111] tabular-nums">
+                      {step.number}
+                    </span>
+                  </span>
+                </div>
                 <h3 className="mt-4 text-[1.0625rem] font-semibold tracking-[-0.02em] text-[#0f0f0f]">
                   {step.title}
                 </h3>
