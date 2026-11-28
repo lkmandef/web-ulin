@@ -64,11 +64,11 @@ export function HeroVisual() {
           </span>
         </div>
 
-        {/* Portrait frame: slim tall arch frames the subject's head while leaving the smartphone clear on the right */}
-        <div className="relative z-10 mx-auto w-[84%] overflow-hidden rounded-b-[28px] md:mr-2 md:ml-auto md:w-[78%]">
+        {/* Portrait frame: on mobile, offset and balance arch insets so both arch and cutout center visually; md+ preserves editorial offset */}
+        <div className="relative z-10 mx-auto w-[84%] translate-x-[5%] overflow-hidden rounded-b-[28px] md:mr-2 md:ml-auto md:w-[78%] md:translate-x-0">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-[1%] right-[18%] bottom-0 left-0 overflow-hidden rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#0F172A] via-[#171A38] to-[#1E1B4B] shadow-[0_24px_54px_rgba(15,23,42,0.24)] ring-1 ring-inset ring-white/10"
+            className="pointer-events-none absolute top-[1%] right-[10%] bottom-0 left-0 overflow-hidden rounded-t-full rounded-b-[28px] bg-gradient-to-b from-[#0F172A] via-[#171A38] to-[#1E1B4B] shadow-[0_24px_54px_rgba(15,23,42,0.24)] ring-1 ring-inset ring-white/10 md:right-[18%]"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_88%_40%,rgba(99,102,241,0.28),transparent_48%)]" />
           </div>
