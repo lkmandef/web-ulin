@@ -80,6 +80,8 @@ export interface PortfolioProject {
    * contoh: "/img/portofolio/kopi-tanjung-pagi.png"
    */
   image?: string;
+  /** Penyesuaian frame gambar: "cover" untuk rasio 16:10, "contain-bottom" untuk mockup studio lebar */
+  imageFit?: "cover" | "contain-bottom";
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -396,6 +398,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     packageLabel: "Paket Starter",
     domain: "kopitanjungpagi.ulin.web.id",
     url: "https://kopitanjungpagi.ulin.web.id/",
+    image: "/img/kopitanjungpagi.webp",
+    imageFit: "contain-bottom",
     summary:
       "Landing page toko biji kopi sangrai di Banjarmasin berisi katalog kemasan 250 gram, paket langganan mingguan, pasokan kedai/kantor, dan pemesanan via WhatsApp.",
     highlights: ["Landing page produk", "Order via WhatsApp"],
@@ -407,6 +411,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     packageLabel: "Paket Starter",
     domain: "pulaukembang.ulin.web.id",
     url: "https://pulaukembang.ulin.web.id/",
+    image: "/img/pulaukembang.webp",
+    imageFit: "cover",
     summary:
       "Website informasi paket wisata klotok resmi ke Pulau Kembang, Sungai Barito, Banjarmasin dengan rincian harga transparan, panduan keselamatan, dan pemesanan cepat.",
     highlights: ["Paket wisata lokal", "Booking WhatsApp"],
@@ -419,6 +425,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     domain: "klinikpulih.ulin.web.id",
     url: "https://klinikpulih.ulin.web.id/",
     image: "/img/klinikpulih.webp",
+    imageFit: "contain-bottom",
     summary:
       "Company profile klinik fisioterapi di Banjarmasin untuk menampilkan profil klinik, layanan penanganan otot, sendi, dan saraf, serta informasi konsultasi pasien.",
     highlights: ["Company profile klinik", "Informasi layanan terapi"],
@@ -429,6 +436,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: "custom",
     packageLabel: "Paket Custom",
     domain: "Sistem internal · RSUD Ansari Saleh",
+    image: "/img/hafis.webp",
+    imageFit: "cover",
     summary:
       "Aplikasi sistem informasi inspeksi dan monitoring APAR untuk RSUD Dr. H. Moch. Ansari Saleh dalam mengelola data APAR, lokasi penempatan, pencatatan hasil pemeriksaan, serta pemantauan status inspeksi di lingkungan rumah sakit.",
     highlights: ["Inspeksi & monitoring APAR", "Sistem internal rumah sakit"],

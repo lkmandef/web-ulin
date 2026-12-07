@@ -46,7 +46,7 @@ Tujuannya adalah membantu calon klien memahami layanan, membandingkan paket deng
 - Salinan resmi layanan, paket harga, langkah proses, opsi domain, dan FAQ pada `data/ulin-content.ts`.
 - Konfigurasi merek, lokasi, domain, dan tautan WhatsApp pada `lib/ulin-config.ts`.
 - Aset visual hero (`public/pexels-ketut-subiyanto-4350297-Photoroom.png`) dan ikon web/manifest pada `public/`.
-- **Belum ada di repositori:** Gambar pratinjau untuk proyek selain `klinikpulih.ulin.web.id`, proyek `Undangan Online`, serta testimoni klien. Jangan mengarang testimoni atau proyek fiktif.
+- **Belum ada di repositori:** Proyek `Undangan Online` serta testimoni klien. Jangan mengarang testimoni atau proyek fiktif.
 
 ## Product Principles
 

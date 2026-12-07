@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Globe, Image as ImageIcon, Lock } from "lucide-react";
+import { Dialog } from "@base-ui/react/dialog";
+import { ArrowUpRight, Globe, Image as ImageIcon, Lock, Maximize2, X } from "lucide-react";
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_PROJECTS,
   type PortfolioCategory,
+  type PortfolioProject,
 } from "@/data/ulin-content";
 import { getWhatsAppUrl } from "@/lib/ulin-config";
 
@@ -14,6 +16,7 @@ type FilterValue = "all" | PortfolioCategory;
 
 export function PortfolioShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>("all");
+  const [previewProject, setPreviewProject] = useState<PortfolioProject | null>(null);
 
   const filteredProjects =
     activeFilter === "all"
@@ -93,15 +96,31 @@ export function PortfolioShowcase() {
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-black/[0.06] bg-[#eef0f4]">
                   {project.image ? (
-                    <div className="relative h-full w-full bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewProject(project)}
+                      aria-label={`Perbesar pratinjau ${project.title}`}
+                      className="relative block h-full w-full cursor-zoom-in bg-white text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#111111]"
+                    >
                       <Image
                         src={project.image}
                         alt={`Pratinjau website ${project.title}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="origin-bottom translate-x-1 scale-[1.06] object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.09]"
+                        className={
+                          project.imageFit === "contain-bottom"
+                            ? "origin-bottom translate-x-1 scale-[1.06] object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.09]"
+                            : "object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                        }
                       />
-                    </div>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/90 px-2.5 py-1 text-[0.75rem] font-medium text-[#111111] opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                      >
+                        <Maximize2 className="h-3 w-3" />
+                        <span>Perbesar</span>
+                      </span>
+                    </button>
                   ) : (
                     <div className="flex h-full w-full flex-col justify-between p-4">
                       <div className="flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white/90 px-3 py-1.5 text-[0.75rem] text-[#4a4a4a]">
@@ -195,7 +214,7 @@ export function PortfolioShowcase() {
               <h2 className="mx-auto mt-4 max-w-[460px] text-[1.375rem] font-semibold tracking-[-0.02em] text-[#0f0f0f]">
                 {activeCategoryMeta.emptyTitle}
               </h2>
-              <p className="mx-auto mt-2.5 max-w-[500px] text-[0.9375rem] leading-[1.65] text-[#595959]">
+              <p className="mx-auto mt-2.5 max-w-[500px] text-[0.9375rem] leading-[1.65] text-[#595959] text-pretty">
                 {activeCategoryMeta.emptyDescription}
               </p>
 
@@ -224,6 +243,97 @@ export function PortfolioShowcase() {
           )
         )}
       </div>
+
+      <Dialog.Root
+        open={Boolean(previewProject)}
+        onOpenChange={(open) => {
+          if (!open) setPreviewProject(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+          <Dialog.Popup
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-50 m-auto flex h-fit max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl flex-col overflow-y-auto rounded-[22px] border border-black/10 bg-white shadow-2xl transition-all duration-200 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0"
+          >
+            {previewProject && (
+              <>
+                <div className="flex items-center justify-between gap-4 border-b border-black/[0.08] px-5 py-3.5 sm:px-6">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[#eef0f4] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#111111]">
+                        {previewProject.packageLabel}
+                      </span>
+                      <span className="truncate text-[0.75rem] font-medium text-[#595959]">
+                        {previewProject.domain}
+                      </span>
+                    </div>
+                    <Dialog.Title className="mt-1 truncate text-[1.0625rem] font-semibold tracking-[-0.02em] text-[#0f0f0f]">
+                      {previewProject.title}
+                    </Dialog.Title>
+                  </div>
+
+                  <Dialog.Close
+                    aria-label="Tutup pratinjau proyek"
+                    className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-[#f5f5f5] text-[#111111] transition-colors hover:bg-[#e8eaee]"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </Dialog.Close>
+                </div>
+
+                {previewProject.image && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+                    <Image
+                      src={previewProject.image}
+                      alt={`Pratinjau besar ${previewProject.title}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 768px"
+                      className={
+                        previewProject.imageFit === "contain-bottom"
+                          ? "object-contain object-center p-2"
+                          : "object-cover object-center"
+                      }
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-col gap-4 border-t border-black/[0.08] bg-[#fafafa] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <p className="max-w-[460px] text-[0.875rem] leading-[1.55] text-[#595959] text-pretty">
+                    {previewProject.summary}
+                  </p>
+
+                  {previewProject.url ? (
+                    <a
+                      href={previewProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nexto-pill-dark shrink-0 justify-between gap-2 py-1.5 pr-2 pl-4 text-[0.875rem]"
+                    >
+                      <span>Kunjungi Website</span>
+                      <span className="nexto-arrow-circ" aria-hidden="true">
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      </span>
+                    </a>
+                  ) : (
+                    <a
+                      href={getWhatsAppUrl(previewProject.category)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nexto-pill-dark shrink-0 justify-between gap-2 py-1.5 pr-2 pl-4 text-[0.875rem]"
+                    >
+                      <span>Konsultasi Sistem Serupa</span>
+                      <span className="nexto-arrow-circ" aria-hidden="true">
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      </span>
+                    </a>
+                  )}
+                </div>
+              </>
+            )}
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   );
 }
