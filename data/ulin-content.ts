@@ -101,6 +101,7 @@ export const HERO_CONTENT = {
     "ULIN membantu UMKM dan bisnis lokal membangun landing page, company profile, aplikasi web, hingga undangan online yang rapi dan sesuai kebutuhan.",
   primaryCta: "Konsultasi via WhatsApp",
   secondaryCta: "Jelajahi layanan",
+  mobileSecondaryCta: "Cek Portofolio",
   previewDomain: "namabisnis.ulin.web.id",
   previewTitleStart: "Wujudkan ide ",
   previewTitleEmphasis: "usahamu.",

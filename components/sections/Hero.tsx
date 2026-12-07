@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 import { HERO_CONTENT } from "@/data/ulin-content";
 import { getWhatsAppUrl } from "@/lib/ulin-config";
@@ -50,7 +51,18 @@ export function Hero() {
               <span>{HERO_CONTENT.primaryCta}</span>
             </a>
 
-            <a href="#layanan" className="nexto-pill-light min-h-12 px-5 text-[0.9375rem]">
+            <Link
+              href="/portofolio"
+              className="nexto-pill-light min-h-12 px-5 text-[0.9375rem] md:hidden"
+            >
+              <span>{HERO_CONTENT.mobileSecondaryCta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
+            <a
+              href="#layanan"
+              className="nexto-pill-light hidden min-h-12 px-5 text-[0.9375rem] md:inline-flex"
+            >
               <span>{HERO_CONTENT.secondaryCta}</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
