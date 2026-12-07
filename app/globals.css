@@ -104,6 +104,11 @@
     outline: 2px solid #111111;
     outline-offset: 3px;
   }
+
+  ::selection {
+    background: rgba(61, 52, 184, 0.16);
+    color: #111111;
+  }
 }
 
 /* Shared Nexto structural utilities */
@@ -135,19 +140,6 @@
   border-radius: 6px;
   padding: 4px 12px;
   letter-spacing: 0.01em;
-}
-
-.nexto-gradient-text {
-  background: linear-gradient(
-    to bottom,
-    var(--gradient-pink) 30%,
-    var(--gradient-purple) 72%,
-    var(--gradient-blue) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 
 @layer components {
@@ -304,25 +296,6 @@
 
 .nexto-tile-accent-green::before {
   background: linear-gradient(to right, #34d399, #6ee7b7);
-}
-
-/* CTA section glow blobs */
-.nexto-glow-purple {
-  inset: -35% -10% auto auto;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle at 30% 30%, #786ef1, transparent 62%);
-  filter: blur(60px);
-  opacity: 0.65;
-}
-
-.nexto-glow-pink {
-  inset: auto auto -45% -10%;
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle at 70% 70%, #f7b2fb, transparent 62%);
-  filter: blur(60px);
-  opacity: 0.5;
 }
 
 /* Process timeline (5 steps on desktop) */

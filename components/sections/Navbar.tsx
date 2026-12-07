@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -9,6 +11,7 @@ import { getWhatsAppUrl } from "@/lib/ulin-config";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const waHref = getWhatsAppUrl("default");
 
   return (
@@ -19,23 +22,40 @@ export function Navbar() {
         <BrandLogo />
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-7 md:flex lg:gap-8">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
-              className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-medium text-[#4a4a4a] transition-colors hover:text-[#111111]"
-            >
-              <span>{item.label}</span>
-              {item.external && (
-                <>
+          {NAV_ITEMS.map((item) => {
+            const isActive = !item.external && !item.href.includes("#") && pathname === item.href;
+
+            if (item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1 text-[0.875rem] font-medium text-[#4a4a4a] transition-colors hover:text-[#111111]"
+                >
+                  <span>{item.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="sr-only"> (buka di tab baru)</span>
-                </>
-              )}
-            </a>
-          ))}
+                </a>
+              );
+            }
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex min-h-11 items-center text-[0.875rem] transition-colors ${
+                  isActive
+                    ? "font-semibold text-[#111111]"
+                    : "font-medium text-[#4a4a4a] hover:text-[#111111]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -81,24 +101,40 @@ export function Navbar() {
                 <div className="nexto-dashed" />
 
                 <nav aria-label="Menu navigasi seluler" className="mt-4 flex flex-col">
-                  {NAV_ITEMS.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noopener noreferrer" : undefined}
-                      onClick={() => setOpen(false)}
-                      className="flex min-h-12 items-center justify-between border-b border-dashed border-black/15 py-3 text-[1.125rem] font-semibold text-[#111111]"
-                    >
-                      <span>{item.label}</span>
-                      {item.external && (
-                        <>
+                  {NAV_ITEMS.map((item) => {
+                    const isActive = !item.external && !item.href.includes("#") && pathname === item.href;
+
+                    if (item.external) {
+                      return (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-12 items-center justify-between border-b border-dashed border-black/15 py-3 text-[1.125rem] font-semibold text-[#111111]"
+                        >
+                          <span>{item.label}</span>
                           <ArrowUpRight className="h-4 w-4 text-[#595959]" aria-hidden="true" />
                           <span className="sr-only"> (buka di tab baru)</span>
-                        </>
-                      )}
-                    </a>
-                  ))}
+                        </a>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={`flex min-h-12 items-center justify-between border-b border-dashed border-black/15 py-3 text-[1.125rem] ${
+                          isActive ? "font-bold text-[#3d34b8]" : "font-semibold text-[#111111]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
                 </nav>
 
                 <div className="mt-auto pt-6">

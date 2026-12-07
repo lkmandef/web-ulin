@@ -73,7 +73,7 @@ export function Process() {
                 <h3 className="mt-4 text-[1.0625rem] font-semibold tracking-[-0.02em] text-[#0f0f0f]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[0.875rem] leading-[1.6] text-[#595959]">
+                <p className="mt-2 text-[0.875rem] leading-[1.6] text-[#595959] text-pretty">
                   {step.description}
                 </p>
               </div>

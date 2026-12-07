@@ -28,7 +28,7 @@ export function DomainOptions() {
                 <h3 className="text-[1.25rem] font-semibold tracking-[-0.025em] text-[#0f0f0f]">
                   {option.title}
                 </h3>
-                <p className="mt-2.5 text-[0.9375rem] leading-[1.65] text-[#595959]">
+                <p className="mt-2.5 text-[0.9375rem] leading-[1.65] text-[#595959] text-pretty">
                   {option.description}
                 </p>
               </div>

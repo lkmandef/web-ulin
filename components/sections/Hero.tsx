@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section
       id="beranda"
-      className="relative scroll-mt-20 pt-5 pb-12 md:pt-12 md:pb-16"
+      className="relative scroll-mt-20 pt-5 pb-8 md:pt-12 md:pb-16"
     >
       <div className="nexto-wrap grid grid-cols-1 items-center gap-7 md:gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-12">
         <div className="min-w-0 flex flex-col items-center text-center lg:block lg:text-left">

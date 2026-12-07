@@ -34,13 +34,26 @@ export function Pricing() {
                     : "nexto-card flex scroll-mt-24 flex-col p-6 text-[#111111]"
                 }
               >
-                <span
-                  className={`text-[0.75rem] font-semibold uppercase tracking-[0.06em] ${
-                    isFeatured ? "text-white/70" : "text-[#595959]"
-                  }`}
-                >
-                  {tier.eyebrow}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-[0.75rem] font-semibold uppercase tracking-[0.06em] ${
+                      isFeatured ? "text-white/70" : "text-[#595959]"
+                    }`}
+                  >
+                    {tier.eyebrow}
+                  </span>
+                  {tier.badge && (
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold ${
+                        isFeatured
+                          ? "bg-white/15 text-white"
+                          : "bg-black/6 text-[#111111]"
+                      }`}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
 
                 <h3
                   className={`mt-2 text-[1.375rem] font-semibold tracking-[-0.025em] ${
@@ -51,7 +64,7 @@ export function Pricing() {
                 </h3>
 
                 <p
-                  className={`mt-1.5 text-[0.875rem] leading-[1.55] sm:min-h-[3.25rem] ${
+                  className={`mt-1.5 text-[0.875rem] leading-[1.55] text-pretty sm:min-h-[3.25rem] ${
                     isFeatured ? "text-white/75" : "text-[#595959]"
                   }`}
                 >
@@ -136,7 +149,7 @@ export function Pricing() {
           aria-label="Standar pengerjaan dan catatan harga"
         >
           <p className="mb-4 text-[0.9375rem] font-semibold text-[#0f0f0f]">
-            Dibangun dengan standar performa web modern.
+            Standar dasar yang sudah termasuk di setiap paket:
           </p>
           <div className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
             {PRICING_STANDARDS.map((item) => (
@@ -144,7 +157,7 @@ export function Pricing() {
                 <h3 className="text-[0.875rem] font-semibold text-[#111111]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-[0.875rem] leading-[1.55] text-[#595959]">
+                <p className="mt-1 text-[0.875rem] leading-[1.55] text-[#595959] text-pretty">
                   {item.description}
                 </p>
               </div>

@@ -9,5 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${ULIN_CONFIG.siteUrl}/portofolio`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

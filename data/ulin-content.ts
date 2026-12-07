@@ -19,6 +19,7 @@ export interface ServiceItem {
 export interface PricingTier {
   id: MessageKey;
   eyebrow: string;
+  badge?: string;
   name: string;
   summary: string;
   price: string;
@@ -53,17 +54,40 @@ export interface FaqItem {
   answer: string;
 }
 
+export type PortfolioCategory = "starter" | "business" | "undangan" | "custom";
+
+export interface PortfolioCategoryInfo {
+  id: PortfolioCategory;
+  label: string;
+  packageLabel: string;
+  emptyTitle: string;
+  emptyDescription: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: PortfolioCategory;
+  packageLabel: string;
+  /** Domain publik atau keterangan sistem internal jika aplikasi bersifat terbatas */
+  domain: string;
+  /** Opsional: URL website live jika dapat diakses publik */
+  url?: string;
+  summary: string;
+  highlights: string[];
+  /**
+   * Opsional: isi dengan path gambar di `public/` setelah screenshot siap,
+   * contoh: "/img/portofolio/kopi-tanjung-pagi.png"
+   */
+  image?: string;
+}
+
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Layanan", href: "#layanan" },
-  {
-    label: "Portofolio",
-    href: "https://portofolio.ulin.web.id",
-    external: true,
-  },
-  { label: "Paket", href: "#paket" },
-  { label: "Proses", href: "#proses" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Kontak", href: "#kontak" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Paket", href: "/#paket" },
+  { label: "Proses", href: "/#proses" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Portofolio", href: "/portofolio" },
 ];
 
 export const HERO_CONTENT = {
@@ -129,63 +153,6 @@ export const SERVICES: ServiceItem[] = [
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: "starter",
-    eyebrow: "Website satu halaman",
-    name: "Starter",
-    summary: "Landing Page untuk promosi produk, jasa, atau usaha.",
-    price: "Rp249.000",
-    caption: "Harga perkenalan",
-    featured: true,
-    features: [
-      "Subdomain ULIN atau Domain Custom",
-      "1 halaman, maksimal 5 bagian",
-      "Desain responsif mobile",
-      "Terintegrasi WhatsApp",
-      "Google Maps dan media sosial",
-      "SEO teknis dasar",
-      "2 kali revisi",
-      "Dukungan perbaikan bug 15 hari dan 2× perubahan konten kecil",
-    ],
-    ctaLabel: "Pesan via WhatsApp",
-  },
-  {
-    id: "business",
-    eyebrow: "Website bisnis",
-    name: "Business",
-    summary: "Company Profile untuk memperkenalkan bisnis secara profesional.",
-    price: "Rp799.000",
-    caption: "Harga perkenalan",
-    features: [
-      "Domain Custom",
-      "3–5 halaman",
-      "Desain sesuai identitas bisnis",
-      "Profil, layanan, galeri, dan kontak",
-      "Terintegrasi WhatsApp",
-      "Google Maps",
-      "SEO teknis dasar",
-      "4 kali revisi",
-      "Dukungan perbaikan bug 40 hari dan 3× perubahan konten kecil",
-    ],
-    ctaLabel: "Pesan via WhatsApp",
-  },
-  {
-    id: "custom",
-    eyebrow: "Sesuai kebutuhan",
-    name: "Custom",
-    summary: "Sistem Informasi dan aplikasi web dengan alur khusus.",
-    price: "Penawaran khusus",
-    caption: "Harga setelah analisis kebutuhan",
-    features: [
-      "Laravel dan aplikasi web",
-      "Analisis kebutuhan dan alur kerja",
-      "Dashboard dan autentikasi",
-      "Manajemen database",
-      "Sistem booking, inventaris, dan lainnya",
-      "Dokumentasi penggunaan dan serah terima",
-    ],
-    ctaLabel: "Konsultasi WhatsApp",
-  },
-  {
     id: "undangan",
     eyebrow: "Momen spesial",
     name: "Undangan Online",
@@ -201,6 +168,57 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
     ctaLabel: "Pesan via WhatsApp",
   },
+  {
+    id: "starter",
+    eyebrow: "Website satu halaman",
+    badge: "Paling Populer",
+    name: "Starter",
+    summary: "Landing Page untuk promosi produk, jasa, atau usaha.",
+    price: "Rp249.000",
+    caption: "Harga perkenalan",
+    featured: true,
+    features: [
+      "1 halaman (maksimal 5 bagian)",
+      "Subdomain ULIN gratis atau domain sendiri",
+      "Terintegrasi WhatsApp, Maps & media sosial",
+      "2 kali revisi",
+      "Garansi perbaikan bug 15 hari + 2× ubah konten kecil",
+    ],
+    ctaLabel: "Pesan via WhatsApp",
+  },
+  {
+    id: "business",
+    eyebrow: "Website bisnis",
+    name: "Business",
+    summary: "Company Profile untuk memperkenalkan bisnis secara profesional.",
+    price: "Rp799.000",
+    caption: "Harga perkenalan",
+    features: [
+      "3–5 halaman (profil, layanan, galeri, kontak)",
+      "Desain sesuai identitas bisnis",
+      "Domain sendiri, WhatsApp & Google Maps",
+      "4 kali revisi",
+      "Garansi perbaikan bug 40 hari + 3× ubah konten kecil",
+    ],
+    ctaLabel: "Pesan via WhatsApp",
+  },
+  {
+    id: "custom",
+    eyebrow: "Sesuai kebutuhan",
+    name: "Custom",
+    summary: "Sistem Informasi dan aplikasi web dengan alur khusus.",
+    price: "Penawaran khusus",
+    caption: "Harga setelah analisis kebutuhan",
+    features: [
+      "Laravel dan aplikasi web",
+      "Analisis kebutuhan dan alur kerja",
+      "Halaman login & dashboard admin",
+      "Pengelolaan data terstruktur",
+      "Sistem booking, inventaris, dan lainnya",
+      "Dokumentasi penggunaan dan serah terima",
+    ],
+    ctaLabel: "Konsultasi WhatsApp",
+  },
 ];
 
 export const PRICING_STANDARDS: StandardNote[] = [
@@ -212,12 +230,12 @@ export const PRICING_STANDARDS: StandardNote[] = [
   {
     title: "Siap untuk mesin pencari",
     description:
-      "Struktur kode bersih, responsif di berbagai ukuran layar, dan dilengkapi konfigurasi SEO teknis dasar sejak hari pertama.",
+      "Tampilan rapi di semua layar, struktur kode bersih, dan diatur agar mudah ditemukan di Google sejak hari pertama.",
   },
   {
     title: "Keamanan terjaga",
     description:
-      "Konfigurasi HTTPS/SSL aktif serta perlindungan dasar dari celah umum website.",
+      "Koneksi website terenkripsi (aman saat dibuka di browser) serta perlindungan dasar dari gangguan umum.",
   },
   {
     title: "Ketentuan revisi",
@@ -268,14 +286,14 @@ export const DOMAIN_OPTIONS: DomainOption[] = [
     id: "subdomain",
     title: "Subdomain ULIN",
     description:
-      "Website menggunakan alamat subdomain ULIN (contoh: bisnisanda.ulin.web.id) Gratis",
-    badge: "Pilihan praktis untuk mulai",
+      "Website menggunakan alamat subdomain ULIN (contoh: bisnisanda.ulin.web.id). Gratis selamanya, termasuk tahun-tahun berikutnya.",
+    badge: "Gratis selamanya",
   },
   {
     id: "custom-domain",
     title: "Domain milik pelanggan",
     description:
-      "Gunakan domain pribadi seperti .web.id atau .my.id. Biaya konfigurasi Rp50.000 ditambah harga domain di registrar (belum termasuk PPN).",
+      "Gunakan domain sendiri seperti .com, .web.id, atau .my.id. Biaya pemasangan Rp50.000 ditambah harga beli domain dari penyedia resmi (belum termasuk PPN).",
     badge: "Identitas domain sendiri",
   },
 ];
@@ -295,15 +313,15 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "faq-3",
-    question: "Bagaimana biaya perpanjangan subdomain ULIN?",
+    question: "Apakah subdomain ULIN ada biaya perpanjangan?",
     answer:
-      "Subdomain ULIN gratis pada tahun pertama. Tahun berikutnya biaya perpanjangan Rp100.000 per tahun.",
+      "Tidak ada. Subdomain ULIN gratis selamanya, termasuk untuk tahun-tahun berikutnya.",
   },
   {
     id: "faq-4",
     question: "Bisakah menggunakan domain sendiri?",
     answer:
-      "Bisa. Ada biaya konfigurasi Rp50.000 ditambah harga domain yang dibeli melalui registrar. Biaya domain belum termasuk PPN.",
+      "Bisa. Ada biaya pemasangan Rp50.000 ditambah harga beli domain dari penyedia domain resmi (belum termasuk PPN).",
   },
   {
     id: "faq-5",
@@ -330,15 +348,88 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const FOOTER_NAV_LINKS: NavItem[] = [
-  { label: "Layanan", href: "#layanan" },
-  { label: "Paket", href: "#paket" },
-  { label: "Proses", href: "#proses" },
-  { label: "Domain", href: "#domain" },
-  { label: "FAQ", href: "#faq" },
+export const FOOTER_NAV_LINKS: NavItem[] = NAV_ITEMS;
+
+export const PORTFOLIO_CATEGORIES: PortfolioCategoryInfo[] = [
   {
-    label: "Portofolio",
-    href: "https://portofolio.ulin.web.id",
-    external: true,
+    id: "starter",
+    label: "Starter",
+    packageLabel: "Paket Starter",
+    emptyTitle: "Proyek Paket Starter belum dipublikasikan",
+    emptyDescription:
+      "Contoh landing page satu halaman untuk UMKM sedang disiapkan.",
+  },
+  {
+    id: "business",
+    label: "Business",
+    packageLabel: "Paket Business",
+    emptyTitle: "Proyek Paket Business belum dipublikasikan",
+    emptyDescription:
+      "Contoh website company profile multi-halaman sedang disiapkan.",
+  },
+  {
+    id: "undangan",
+    label: "Undangan Online",
+    packageLabel: "Undangan Online",
+    emptyTitle: "Contoh Undangan Online belum dipublikasikan",
+    emptyDescription:
+      "Kami sedang menyiapkan contoh undangan digital siap pakai. Butuh undangan acara dalam waktu dekat? Konsultasikan langsung lewat WhatsApp.",
+  },
+  {
+    id: "custom",
+    label: "Custom",
+    packageLabel: "Paket Custom",
+    emptyTitle: "Studi kasus Aplikasi Web Custom sedang disiapkan",
+    emptyDescription:
+      "Proyek sistem informasi dan aplikasi web khusus akan ditambahkan di sini. Ceritakan alur kerja yang kamu butuhkan melalui WhatsApp.",
+  },
+];
+
+// Rencana isi portofolio: maksimal 3 proyek untuk Starter, Business, dan Undangan Online;
+// untuk Custom dapat ditambahkan sesuai studi kasus yang siap dipublikasikan.
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: "kopi-tanjung-pagi",
+    title: "Kopi Tanjung Pagi",
+    category: "starter",
+    packageLabel: "Paket Starter",
+    domain: "kopitanjungpagi.ulin.web.id",
+    url: "https://kopitanjungpagi.ulin.web.id/",
+    summary:
+      "Landing page toko biji kopi sangrai di Banjarmasin berisi katalog kemasan 250 gram, paket langganan mingguan, pasokan kedai/kantor, dan pemesanan via WhatsApp.",
+    highlights: ["Landing page produk", "Order via WhatsApp"],
+  },
+  {
+    id: "pulau-kembang-eco-trip",
+    title: "Pulau Kembang Eco Trip",
+    category: "starter",
+    packageLabel: "Paket Starter",
+    domain: "pulaukembang.ulin.web.id",
+    url: "https://pulaukembang.ulin.web.id/",
+    summary:
+      "Website informasi paket wisata klotok resmi ke Pulau Kembang, Sungai Barito, Banjarmasin dengan rincian harga transparan, panduan keselamatan, dan pemesanan cepat.",
+    highlights: ["Paket wisata lokal", "Booking WhatsApp"],
+  },
+  {
+    id: "pulih-raga-physio-clinic",
+    title: "Pulih Raga Physio Clinic",
+    category: "business",
+    packageLabel: "Paket Business",
+    domain: "klinikpulih.ulin.web.id",
+    url: "https://klinikpulih.ulin.web.id/",
+    image: "/img/klinikpulih.webp",
+    summary:
+      "Company profile klinik fisioterapi di Banjarmasin untuk menampilkan profil klinik, layanan penanganan otot, sendi, dan saraf, serta informasi konsultasi pasien.",
+    highlights: ["Company profile klinik", "Informasi layanan terapi"],
+  },
+  {
+    id: "hafis-rsud-ansari-saleh",
+    title: "HAFIS (Hospital APAR & Fire Inspection System)",
+    category: "custom",
+    packageLabel: "Paket Custom",
+    domain: "Sistem internal · RSUD Ansari Saleh",
+    summary:
+      "Aplikasi sistem informasi inspeksi dan monitoring APAR untuk RSUD Dr. H. Moch. Ansari Saleh dalam mengelola data APAR, lokasi penempatan, pencatatan hasil pemeriksaan, serta pemantauan status inspeksi di lingkungan rumah sakit.",
+    highlights: ["Inspeksi & monitoring APAR", "Sistem internal rumah sakit"],
   },
 ];

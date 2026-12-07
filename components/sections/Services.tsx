@@ -65,7 +65,7 @@ export function Services() {
                 <h3 className="text-[1.1875rem] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0f0f0f]">
                   {service.title}
                 </h3>
-                <p className="mt-2.5 text-[0.875rem] leading-[1.6] text-[#595959]">
+                <p className="mt-2.5 text-[0.875rem] leading-[1.6] text-[#595959] text-pretty">
                   {service.description}
                 </p>
               </div>
